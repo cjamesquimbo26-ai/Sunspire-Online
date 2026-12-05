@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Sunspire | Creator, Purpose & Tech Stack</title>
+  <meta name="description" content="Learn about Sunspire — Relics of Aethel: the creator CARLZ, the purpose of the game, what it's made of, and the full tech stack." />
+  <meta property="og:title" content="About Sunspire — Relics of Aethel" />
+  <meta name="theme-color" content="#0B1018" />
+  <link rel="icon" type="image/svg+xml" href="../public/icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">S</div>
+        <div>Sunspire</div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="deletion.html">Deletion</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="companion-disclaimer">
+    <div class="container">
+      <strong>Companion site — not the game.</strong> This website is an information hub for <em>Sunspire — Relics of Aethel</em> (Android). It is not the game itself and does not host gameplay. The Android app is distributed separately via Google Play.
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title text-center">
+        <h2>About the Game</h2>
+      </div>
+      <div class="section-subtitle text-center">Everything that makes Sunspire — Relics of Aethel what it is, straight from the source.</div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>&#127918; Game Overview</h3>
+          <p>Sunspire — Relics of Aethel is a <strong>2D action-platformer RPG / MMORPG</strong> built on an HTML5 Canvas engine. Players climb a fractured mountain world through four regions — Outpost Sanctum, Windcarved Chasm, the Sunken Crypts, and the Skybound Spire — facing off against The Aether Warden at the summit and venturing into limitless procedural Main World dungeons beyond.</p>
+          <p class="muted" style="font-size:0.9rem;">Version: <strong>BETA v0.13.0</strong> &#183; Co-op Sandbox</p>
+        </div>
+        <div class="card">
+          <h3>&#128100; Key Features</h3>
+          <ul style="color:var(--text-muted); padding-left:18px; line-height:1.8;">
+            <li>Wall-jumping, air-dashing, pogo strikes &amp; illusory walls</li>
+            <li>18 playable races &#183; 25 distinct classes</li>
+            <li>Gear forging &amp; enchanting (8 rarity tiers)</li>
+            <li>Titles with custom auras</li>
+            <li>Live WebSocket multiplayer &amp; player trading</li>
+            <li>Firebase-backed guilds, global events &amp; leaderboards</li>
+            <li>Boss speedruns, world firsts &amp; bestiary</li>
+            <li>Rebirth, ascension, pets &amp; daily rewards</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>&#128204; The World</h3>
+          <p>A 9,600 × 2,600 hand-authored realm with 8 hidden secrets, 4 attunable Waystones, and 8 treasure chests in the tutorial region alone. Beyond the summit lies the limitless Main World — endless procedural dungeon floors with escalating threat tiers up to Century Bosses.</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h2 style="text-align:center;">The Creator</h2>
+        <div class="card" style="max-width:700px; margin:24px auto;">
+          <p><strong>Name:</strong> CARLZ (Carlz)</p>
+          <p><strong>Role:</strong> Solo Developer / Creator of Sunspire — Relics of Aethel</p>
+          <p><strong>Contact (bootstrapped admin):</strong> <span style="font-family:var(--font-mono);">cjamesquimbo26@gmail.com</span></p>
+          <p class="muted">Sunspire is a passion project — a challenging co-op sandbox RPG designed for exploration, progression, and shared adventure rather than competitive monetization.</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h2 style="text-align:center;">Purpose of the Game</h2>
+        <div class="card" style="max-width:800px; margin:24px auto;">
+          <p>Sunspire was created to be a <strong>cooperative RPG sandbox</strong>, not a competitive, pay-to-win economy. The intent is:</p>
+          <ul style="color:var(--text-muted); padding-left:18px; line-height:1.8;">
+            <li><strong>Accessible progression:</strong> core combat, platforming physics, loot generation, and hero saves run client-side and persist locally.</li>
+            <li><strong>Shared adventure:</strong> live multiplayer realms, guilds, trading, and global events let players adventure together.</li>
+            <li><strong>Mastery &amp; discovery:</strong> hidden secrets, illusory walls, boss speedruns, world firsts, and a deep codex reward curious climbers.</li>
+            <li><strong>Fair boundaries:</strong> monetization is intentionally <strong>disabled in Beta</strong> (sandbox_preview). Real-money checkout is not connected, and any future monetization would move to verified server-side fulfillment.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <h2 style="text-align:center;">What It's Made Of (Tech Stack)</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Client</h3>
+            <p class="muted" style="font-size:0.9rem;">React 19 &#183; TypeScript (strict) &#183; Tailwind CSS 4 &#183; HTML5 Canvas 2D engine &#183; Vite 8</p>
+          </div>
+          <div class="card">
+            <h3>Multiplayer</h3>
+            <p class="muted" style="font-size:0.9rem;">Express + <code style="color:var(--accent-cyan);">ws</code> WebSocket relay &#183; endpoint <code style="color:var(--accent-cyan);">/ws/world</code> &#183; validated presence relay &amp; two-phase anti-scam trade coordinator</p>
+          </div>
+          <div class="card">
+            <h3>Backend &amp; Auth</h3>
+            <p class="muted" style="font-size:0.9rem;">Firebase Auth (Google Sign-In) &#183; Cloud Firestore &#183; hardened security rules (PII isolation, atomic invariants)</p>
+          </div>
+          <div class="card">
+            <h3>Tooling</h3>
+            <p class="muted" style="font-size:0.9rem;">Bun (package manager, canonical lockfile) &#183; ESLint &#183; PWA (vite-plugin-pwa) &#183; Android TWA ready &#183; Google Play Billing catalog</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title text-center mt-4">
+        <h2>In-Game Snapshot</h2>
+      </div>
+      <div class="feature-row">
+        <div class="stat"><div class="stat-value">25</div><div class="stat-label">Classes</div></div>
+        <div class="stat"><div class="stat-value">18</div><div class="stat-label">Races</div></div>
+        <div class="stat"><div class="stat-value">8</div><div class="stat-label">Gear Rarities</div></div>
+        <div class="stat"><div class="stat-value">4</div><div class="stat-label">World Events</div></div>
+        <div class="stat"><div class="stat-value">12</div><div class="stat-label">World First Milestones</div></div>
+        <div class="stat"><div class="stat-value">v0.13.0</div><div class="stat-label">Beta Build</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">Sunspire<span>.</span></div>
+          <p class="muted" style="font-size:0.85rem; margin-top:10px;">Relics of Aethel — Official Game Website.<br>BETA v0.13.0 &#183; by CARLZ.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="deletion.html">Data Deletion Request</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rules.html">Rules &amp; Regulations</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&#169; 2026 CARLZ — Sunspire: Relics of Aethel. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

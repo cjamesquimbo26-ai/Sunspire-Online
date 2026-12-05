@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Sunspire — Relics of Aethel</title>
+  <meta name="description" content="Privacy Policy for Sunspire — Relics of Aethel. How we collect, use, and protect your data." />
+  <meta property="og:title" content="Privacy Policy — Sunspire" />
+  <meta name="theme-color" content="#0B1018" />
+  <link rel="icon" type="image/svg+xml" href="../public/icon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">S</div>
+        <div>Sunspire</div>
+      </a>
+      <button class="mobile-toggle" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rules.html">Rules</a></li>
+        <li><a href="privacy.html" class="active">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="deletion.html">Deletion</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="companion-disclaimer">
+    <div class="container">
+      <strong>Companion site — not the game.</strong> This website is an information hub for <em>Sunspire — Relics of Aethel</em> (Android). It is not the game itself and does not host gameplay. The Android app is distributed separately via Google Play.
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h1>Privacy Policy</h1>
+      </div>
+      <p class="muted" style="font-size:0.95rem;">Last updated: December 5, 2026 &#183; Applies to Sunspire — Relics of Aethel (BETA v0.13.0)</p>
+
+      <div class="card">
+        <p><strong>Introduction.</strong> This Privacy Policy explains how CARLZ ("we," "us," or "our") collects, uses, shares, and protects information when you play <em>Sunspire — Relics of Aethel</em> ("the Game"). By playing the Game, you agree to the practices described here.</p>
+        <p>We are committed to protecting your privacy. The Game is designed as a co-op sandbox: core progression is client-authoritative and stored locally on your device, while social features (guilds, leaderboards, multiplayer presence, friends) use Firebase and store only non-PII gameplay attributes in public documents.</p>
+      </div>
+
+      <h2>1. Information We Collect</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Account / Firebase Auth</h3>
+          <p class="muted">If you sign in with Google via Firebase Auth, we (through Firebase) receive your Google account email, profile information, and a Firebase UID. Email verification is required for social features (guilds, friends, cloud saves, leaderboards).</p>
+        </div>
+        <div class="card">
+          <h3>Gameplay &amp; Hero Data</h3>
+          <p class="muted">Your hero's level, class, race, gear, inventory, secrets, chests, play time, achievements, and rebirth count. Most of this is stored in <strong>localStorage</strong> on your device. Cloud saves (if you opt in) store this privately under your Firebase UID.</p>
+        </div>
+        <div class="card">
+          <h3>Public Social Data</h3>
+          <p class="muted">Hero name, class path, level, guild name/role/crest color, and combat stats (enemies defeated, bosses defeated, secrets found, play time). <strong>No email, phone, address, or Google profile PII is stored in public Firestore documents.</strong></p>
+        </div>
+        <div class="card">
+          <h3>Multiplayer Presence</h3>
+          <p class="muted">While connected, your session ID, room, position, state, and emotes are relayed through our WebSocket server in real time. This is ephemeral and not persisted long-term.</p>
+        </div>
+        <div class="card">
+          <h3>Trade &amp; Guild Activity</h3>
+          <p class="muted">Trade offers, inventory snapshots, guild membership, bounty contributions, and speedrun/world-first claims. These are validated server-side and tied to your Firebase UID, never to your email.</p>
+        </div>
+        <div class="card">
+          <h3>Automatic / Device Data</h3>
+          <p class="muted">Standard connection logs, IP addresses (transient, server-side), browser/device type, and crash/analytics events used to keep the service secure and stable.</p>
+        </div>
+      </div>
+
+      <h2>2. How We Use Your Information</h2>
+      <ul style="color:var(--text-muted); padding-left:18px; line-height:1.8;">
+        <li>To authenticate your account and enable social features (friends, guilds, cloud saves).</li>
+        <li>To save and sync your hero progress across devices (if you use cloud saves).</li>
+        <li>To power live multiplayer realms, chat, trading, guilds, leaderboards, and global events.</li>
+        <li>To prevent cheating and scams (validated trades, atomic inventory transfers, anti-spam rate limits).</li>
+        <li>To enforce the Rules &amp; Regulations and Terms of Service.</li>
+        <li>To contact you regarding your account, deletion requests, or service changes.</li>
+      </ul>
+
+      <h2>3. How We Share Your Information</h2>
+      <ul style="color:var(--text-muted); padding-left:18px; line-height:1.8;">
+        <li><strong>Other players:</strong> Your public hero profile (name, class, level, guild, stats) is visible to other players in shared realms, leaderboards, and directories.</li>
+        <li><strong>Firebase (Google):</strong> Authentication is handled by Firebase. Google's own privacy policy applies to data Google collects directly.</li>
+        <li><strong>Service providers:</strong> We may use hosting and infrastructure providers to run the game servers.</li>
+        <li><strong>Legal / safety:</strong> We may disclose information if required by law or to protect safety and security.</li>
+      </ul>
+      <p class="muted"><strong>We do not sell your personal data.</strong></p>
+
+      <h2>4. Data Storage &amp; Security</h2>
+      <ul style="color:var(--text-muted); padding-left:18px; line-height:1.8;">
+        <li>Client-side saves are stored in your browser's <code>localStorage</code> on your own device.</li>
+        <li>Cloud saves are stored in Firestore under your Firebase UID and are private to you (owner-only access; no collection/listing allowed).</li>
+        <li>Public documents (guilds, leaderboards, world firsts, etc.) contain <strong>no PII</strong> — only in-game hero attributes and counters.</li>
+        <li>Firestore security rules enforce verified-user ownership, email verification, atomic cross-document invariants, bounded write deltas, and immutable identity fields.</li>
+        <li>Trade sessions use server-authoritative atomic completion with signed receipts.</li>
+      </ul>
+
+      <h2>5. Children's Privacy</h2>
+      <p class="muted">The Game is not directed at children under 13. We do not knowingly collect personal data from children under 13. If you believe a child under 13 has provided personal data, contact us and we will take steps to delete it.</p>
+
+      <h2>6. Your Rights &amp; Choices</h2>
+      <ul style="color:var(--text-muted); padding-left:18px; line-height:1.8;">
+        <li><strong>Access:</strong> Review your account and gameplay data.</li>
+        <li><strong>Correct:</strong> Update your hero name and public profile attributes.</li>
+        <li><strong>Delete:</strong> Request deletion of your personal data via our <a href="deletion.html">Data Deletion Request</a> page.</li>
+        <li><strong>Opt out:</strong> You may sign out of Firebase Auth at any time; social features requiring verification will be disabled.</li>
+        <li><strong>Local data:</strong> You can clear your browser's <code>localStorage</code> to remove locally saved hero progress.</li>
+      </ul>
+
+      <h2>7. International Transfers</h2>
+      <p class="muted">Firebase and our infrastructure are operated by Google and may process data in the United States and other countries. By using the Game, you consent to such transfers.</p>
+
+      <h2>8. Third-Party Links</h2>
+      <p class="muted">The Game may link to external services (e.g., store pages). We are not responsible for the privacy practices of third-party sites.</p>
+
+      <h2>9. Changes to This Policy</h2>
+      <p class="muted">We may update this Privacy Policy from time to time. The "Last updated" date at the top reflects the most recent revision. Continued use of the Game after changes constitutes acceptance.</p>
+
+      <h2>10. Contact Us</h2>
+      <div class="card">
+        <p class="muted">If you have questions about this Privacy Policy or your data, contact us at:</p>
+        <p style="font-family:var(--font-mono); font-size:1rem; color:var(--accent-cyan);">cjamesquimbo26@gmail.com</p>
+        <p class="muted" style="font-size:0.9rem;">Or submit a <a href="deletion.html">Data Deletion Request</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">Sunspire<span>.</span></div>
+          <p class="muted" style="font-size:0.85rem; margin-top:10px;">Relics of Aethel — Official Game Website.<br>BETA v0.13.0 &#183; by CARLZ.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="deletion.html">Data Deletion Request</a></li>
+            <li><a href="rules.html">Rules &amp; Regulations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&#169; 2026 CARLZ — Sunspire: Relics of Aethel. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
