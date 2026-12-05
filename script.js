@@ -4,11 +4,19 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // ---- Active nav highlight based on current page ----
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  // Works with both "/about.html" and pretty URLs like "/about" or "/about/".
+  const normalize = (path) => {
+    let page = (path || '').split('?')[0].split('#')[0];
+    page = page.replace(/\/+$/, '').split('/').pop() || 'index';
+    return page.replace(/\.html?$/i, '') || 'index';
+  };
+  const currentPage = normalize(window.location.pathname);
   document.querySelectorAll('.nav-links a').forEach((link) => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+    if (normalize(link.getAttribute('href')) === currentPage) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.classList.remove('active');
     }
   });
 
@@ -16,20 +24,67 @@ document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.querySelector('.mobile-toggle');
   const navLinks = document.querySelector('.nav-links');
   if (toggle && navLinks) {
-    toggle.addEventListener('click', () => {
-      const open = navLinks.style.display === 'flex';
-      navLinks.style.display = open ? 'none' : 'flex';
-      navLinks.style.flexDirection = 'column';
-      navLinks.style.position = 'absolute';
-      navLinks.style.top = '64px';
-      navLinks.style.left = '0';
-      navLinks.style.right = '0';
-      navLinks.style.background = 'rgba(6,13,26,0.95)';
-      navLinks.style.padding = '16px';
-      navLinks.style.borderTop = '1px solid var(--border)';
-      navLinks.style.gap = '16px';
+    const setOpen = (open) => {
+      navLinks.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    const isOpen = () => navLinks.classList.contains('open');
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!isOpen());
     });
+
+    // Close after choosing a link
+    navLinks.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('a')) setOpen(false);
+    });
+
+    // Close when tapping/clicking outside the menu
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !navLinks.contains(e.target) && !toggle.contains(e.target)) setOpen(false);
+    });
+
+    // Close with Escape
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Reset when the screen grows past the mobile breakpoint (rotation, resize)
+    const desktopQuery = window.matchMedia ? window.matchMedia('(min-width: 861px)') : null;
+    const onBreakpoint = () => { if (desktopQuery && desktopQuery.matches) setOpen(false); };
+    if (desktopQuery) {
+      if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', onBreakpoint);
+      else if (desktopQuery.addListener) desktopQuery.addListener(onBreakpoint);
+    }
   }
+
+  // Clipboard with fallback for older browsers / non-secure contexts
+  const copyText = (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('Copy not supported'));
+    });
+  };
 
   // ---- Copy-to-clipboard helper for legal pages ----
   document.querySelectorAll('.btn-copy').forEach((btn) => {
@@ -39,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!el) return;
       const text = el.innerText || el.textContent || '';
       try {
-        await navigator.clipboard.writeText(text);
+        await copyText(text);
         const original = btn.innerText;
         btn.innerText = 'Copied!';
         btn.classList.add('btn-primary');
