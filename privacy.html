@@ -2,12 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="color-scheme" content="dark" />
   <title>Privacy Policy | Sunspire — Relics of Aethel</title>
   <meta name="description" content="Privacy Policy for Sunspire — Relics of Aethel. How we collect, use, and protect your data." />
   <meta property="og:title" content="Privacy Policy — Sunspire" />
   <meta name="theme-color" content="#0B1018" />
-  <link rel="icon" type="image/svg+xml" href="../public/icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -18,8 +23,8 @@
         <div class="brand-mark">S</div>
         <div>Sunspire</div>
       </a>
-      <button class="mobile-toggle" aria-label="Toggle menu">&#9776;</button>
-      <ul class="nav-links">
+      <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span class="mobile-toggle-bar"></span><span class="mobile-toggle-bar"></span><span class="mobile-toggle-bar"></span></button>
+      <ul class="nav-links" id="site-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="rules.html">Rules</a></li>
